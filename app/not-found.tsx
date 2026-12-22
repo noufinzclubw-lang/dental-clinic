@@ -1,0 +1,3 @@
+import { Phone, TLinks } from "@/components/ui";
+export const metadata = { title: "Page not found" };
+export default function NotFound() { return <div className="wrap sec grid12"><div className="lg:col-span-6"><h1>We can&apos;t find that page.</h1><p className="mt-6 text-xl">It may have moved. Try one of these, or call us and we will point you the right way.</p><p className="mt-8 flex flex-wrap gap-3"><a className="btn" href="/">Go to the homepage</a><Phone className="btn btn-line" /></p></div><div className="lg:col-span-5 lg:col-start-8"><TLinks slugs={["check-ups", "emergency-dentist", "nervous-patients"]} /></div></div>; }

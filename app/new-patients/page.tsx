@@ -1,0 +1,5 @@
+import { clinic, meta, nav } from "@/lib/site";
+import Link from "next/link";
+import { SimplePage } from "@/components/simple-page";
+export const metadata = meta(`New Patients in ${clinic.city}`, `Joining a dental practice in ${clinic.city}? How to book, what to expect, help with nerves, referrals and common questions.`, "/new-patients");
+export default function Page() { return <SimplePage title="New patients" trail={[["New patients", "/new-patients"]]} answer={`${clinic.acceptingNewPatients ? `${clinic.name} is welcoming new patients in ${clinic.city}.` : `${clinic.name} in ${clinic.city} is not taking routine new patients at the moment, but please call to ask about the next opening.`} You can phone, send a WhatsApp message or complete the enquiry form. We will ask what you need, suggest an appointment and tell you the cost before you come.`}><ul className="!list-none !pl-0">{nav["New Patients"].map(([n, h]) => <li key={h} className="rule max-w-none"><Link className="serif !no-underline flex min-h-16 items-center text-2xl" href={h}>{n}</Link></li>)}</ul></SimplePage>; }

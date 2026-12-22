@@ -1,0 +1,9 @@
+import { notFound } from "next/navigation";
+import { clinic, meta, hasNhsCharges, gbp, ukDate, careSentence } from "@/lib/site";
+import { SimplePage } from "@/components/simple-page";
+export const metadata = hasNhsCharges ? meta(`NHS Dental Charges in ${clinic.city}`, `Current NHS dental charges in England, what each band covers, who gets free care and how to claim a refund.`, "/nhs-charges") : {};
+export default function Page() { if (!hasNhsCharges) notFound(); const c = clinic.nhsCharges, [b1, b2, b3] = c.bands; return <SimplePage title="NHS dental charges" trail={[["NHS charges", "/nhs-charges"]]} answer={`NHS dental care in England has fixed charges. From ${ukDate(c.effectiveFrom)}, Band 1 costs ${gbp(b1.price)}, Band 2 costs ${gbp(b2.price)} and Band 3 costs ${gbp(b3.price)}. At ${clinic.name} in ${clinic.city}, you pay one charge for a course of treatment, even if it takes several visits.`}>
+  <table><caption>Charges in England from {ukDate(c.effectiveFrom)}</caption><thead><tr><th scope="col">Band</th><th scope="col">What it covers</th><th scope="col">Charge</th></tr></thead><tbody>{c.bands.map((b) => <tr key={b.band}><th scope="row">{b.band}</th><td>{b.covers}</td><td>{gbp(b.price)}</td></tr>)}</tbody></table>
+  <p>Check the latest charges on <a href={c.url}>nhs.uk</a>.</p><h2>Are you taking NHS patients?</h2><p>{careSentence}</p>
+  <h2>Free NHS dental care</h2><p>You do not pay if you are under 18, or under 19 and in full-time education, pregnant or have had a baby in the last 12 months, or receive certain benefits. Please bring proof. If you are on a low income, the NHS Low Income Scheme may help.</p>
+  <h2>Mixing NHS and private care</h2><p>You can choose private treatment for something the NHS does not provide. We will show the two separately in your written plan, and explain what the NHS would offer.</p></SimplePage>; }

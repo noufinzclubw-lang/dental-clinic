@@ -1,0 +1,8 @@
+import { clinic, meta, homeFaqs, faqLd, treatment, fill, tHref } from "@/lib/site";
+import { SimplePage } from "@/components/simple-page";
+import { Faqs, Ld } from "@/components/ui";
+import Link from "next/link";
+export const metadata = meta(`Dental FAQs in ${clinic.city}`, `Straight answers about booking, costs, emergencies, nerves and children's care at a dental practice in ${clinic.city}.`, "/faqs");
+const more: [string, string][] = [["What if I need to cancel?", `Call ${clinic.phoneDisplay} as soon as you can, ideally at least 24 hours before, so that we can offer the time to someone else.`], ["Is the practice step-free?", clinic.visit.access], ["Where can I park?", clinic.visit.parking], ["Will I get a written estimate?", "Yes. You receive a written plan with costs before treatment starts, and we tell you if anything changes."]];
+export default function Page() { const all = [...homeFaqs, ...more]; const sets = ["children-and-families", "nervous-patients", "emergency-dentist"].map((s) => treatment(s)!); return <SimplePage title="Frequently asked questions" trail={[["FAQs", "/faqs"]]} answer={`These are the questions people most often ask ${clinic.name} in ${clinic.city} about booking, costs, urgent care and nerves. If yours is not here, call ${clinic.phoneDisplay} or send an enquiry and a member of the team will answer it. For advice about one treatment, see that treatment's page.`}>
+  <Ld data={faqLd(all)} /><h2 className="!mt-0">The practice</h2><Faqs items={all} />{sets.map((t) => <section key={t.slug}><h2>{t.name}</h2><Faqs items={t.faqs.slice(0, 3).map(([q, a]) => [fill(q), fill(a)])} /><p className="mt-3"><Link href={tHref(t.slug)}>More about {t.name.toLowerCase()}</Link></p></section>)}</SimplePage>; }
